@@ -1,0 +1,65 @@
+import customtkinter as ctk
+from language_tool_python import LanguageTool
+
+# ---------------- AI TOOL ----------------
+tool = LanguageTool('en-US')
+
+def correct_text():
+    user_text = input_box.get("1.0", "end").strip()
+
+    if user_text == "":
+        output_box.delete("1.0", "end")
+        output_box.insert("end", "⚠ Please enter some text.")
+        return
+
+    matches = tool.check(user_text)
+    corrected = tool.correct(user_text)
+
+    output_box.delete("1.0", "end")
+    output_box.insert("end", corrected)
+
+# ---------------- UI SETUP ----------------
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
+
+app = ctk.CTk()
+app.geometry("850x520")
+app.title("Turo AI – Grammar & Spelling Assistant")
+
+# ---------------- TITLE ----------------
+title = ctk.CTkLabel(app, text="TURO AI", font=("Poppins", 32, "bold"))
+title.pack(pady=10)
+
+subtitle = ctk.CTkLabel(app, text="AI Grammar & Spelling Correction System",
+                        font=("Poppins", 14))
+subtitle.pack()
+
+# ---------------- MAIN FRAME ----------------
+frame = ctk.CTkFrame(app, corner_radius=15)
+frame.pack(pady=20, padx=20, fill="both", expand=True)
+
+# ---------------- INPUT ----------------
+input_label = ctk.CTkLabel(frame, text="Enter your text:", font=("Poppins", 14, "bold"))
+input_label.place(x=30, y=20)
+
+input_box = ctk.CTkTextbox(frame, width=350, height=260, corner_radius=10)
+input_box.place(x=30, y=55)
+
+# ---------------- OUTPUT ----------------
+output_label = ctk.CTkLabel(frame, text="Turo AI Correction:", font=("Poppins", 14, "bold"))
+output_label.place(x=450, y=20)
+
+output_box = ctk.CTkTextbox(frame, width=350, height=260, corner_radius=10)
+output_box.place(x=450, y=55)
+
+# ---------------- BUTTON ----------------
+btn = ctk.CTkButton(app, text="✨ Correct with Turo AI", command=correct_text,
+                    font=("Poppins", 15, "bold"), width=280, height=45)
+btn.pack(pady=10)
+
+# ---------------- FOOTER ----------------
+footer = ctk.CTkLabel(app, text="Developed under Turo AI Project",
+                      font=("Poppins", 11))
+footer.pack(pady=5)
+
+app.mainloop()
